@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
 const DIST_DIR = resolve(process.cwd(), 'dist');
 
@@ -114,13 +114,19 @@ const server = createServer((req, res) => {
   const rawBody = readFileSync(filePath);
   const compressible = ['.html', '.js', '.css', '.svg', '.json', '.xml', '.txt'].includes(ext);
   const acceptEnc = String(req.headers['accept-encoding'] || '');
-  const useGzip = compressible && acceptEnc.includes('gzip');
-  const body = useGzip ? gzipSync(rawBody) : rawBody;
+  const useBr = compressible && acceptEnc.includes('br');
+  const useGzip = !useBr && compressible && acceptEnc.includes('gzip');
+  const body = useBr
+    ? brotliCompressSync(rawBody, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } })
+    : useGzip
+      ? gzipSync(rawBody)
+      : rawBody;
+  const encoding = useBr ? 'br' : useGzip ? 'gzip' : null;
 
   res.writeHead(status, {
     'Content-Type': contentType,
     'Content-Length': body.length,
-    ...(useGzip ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : {}),
+    ...(encoding ? { 'Content-Encoding': encoding, Vary: 'Accept-Encoding' } : {}),
     ...appliedHeaders,
   });
   if (req.method === 'HEAD') {
