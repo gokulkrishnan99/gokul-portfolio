@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Private source material (never commit)
+private/
+*resume-source.pdf
+*.resume-source.pdf
+
+# Test & audit artifacts
+playwright-report/
+test-results/
+.lighthouseci/
+coverage/
+
+# Local environment overrides
+.env
+.env.local
+.env.*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

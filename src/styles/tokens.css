@@ -1,0 +1,90 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #090b0f;
+  --bg-elevated: #11151c;
+  --bg-secondary: #171c25;
+  --bg-hover: #1e2532;
+
+  --text-primary: #f4f6f8;
+  --text-secondary: #a0aab8;
+  --text-muted: #8490a2;
+
+  --accent: #e5a95c;
+  --accent-hover: #f0bc78;
+  --accent-contrast: #090b0f;
+  --accent-tint: rgba(229, 169, 92, 0.12);
+  --accent-border: rgba(229, 169, 92, 0.36);
+
+  --border-subtle: rgba(244, 246, 248, 0.09);
+  --border-strong: rgba(244, 246, 248, 0.18);
+
+  --pass-fg: #4ade80;
+  --pass-bg: rgba(74, 222, 128, 0.11);
+  --pass-border: rgba(74, 222, 128, 0.32);
+
+  --info-fg: #60a5fa;
+  --info-bg: rgba(96, 165, 250, 0.11);
+  --info-border: rgba(96, 165, 250, 0.32);
+
+  --warn-fg: #fbbf24;
+  --warn-bg: rgba(251, 191, 36, 0.11);
+  --warn-border: rgba(251, 191, 36, 0.32);
+
+  --fail-fg: #f87171;
+  --fail-bg: rgba(248, 113, 113, 0.11);
+  --fail-border: rgba(248, 113, 113, 0.32);
+
+  --neutral-fg: #cbd5e1;
+  --neutral-bg: rgba(203, 213, 225, 0.09);
+  --neutral-border: rgba(203, 213, 225, 0.25);
+
+  --grid-line: rgba(244, 246, 248, 0.03);
+  --header-bg: rgba(9, 11, 15, 0.86);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 36px -22px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #f7f6f2;
+  --bg-elevated: #ffffff;
+  --bg-secondary: #efece6;
+  --bg-hover: #e6e2d8;
+
+  --text-primary: #11151c;
+  --text-secondary: #434d5c;
+  --text-muted: #586374;
+
+  --accent: #874c0c;
+  --accent-hover: #6d3c08;
+  --accent-contrast: #ffffff;
+  --accent-tint: rgba(135, 76, 12, 0.09);
+  --accent-border: rgba(135, 76, 12, 0.3);
+
+  --border-subtle: rgba(17, 21, 28, 0.1);
+  --border-strong: rgba(17, 21, 28, 0.22);
+
+  --pass-fg: #156e39;
+  --pass-bg: rgba(21, 110, 57, 0.09);
+  --pass-border: rgba(21, 110, 57, 0.28);
+
+  --info-fg: #1d4ed8;
+  --info-bg: rgba(29, 78, 216, 0.09);
+  --info-border: rgba(29, 78, 216, 0.26);
+
+  --warn-fg: #8c4d08;
+  --warn-bg: rgba(140, 77, 8, 0.09);
+  --warn-border: rgba(140, 77, 8, 0.28);
+
+  --fail-fg: #b91c1c;
+  --fail-bg: rgba(185, 28, 28, 0.09);
+  --fail-border: rgba(185, 28, 28, 0.28);
+
+  --neutral-fg: #374151;
+  --neutral-bg: rgba(55, 65, 81, 0.08);
+  --neutral-border: rgba(55, 65, 81, 0.24);
+
+  --grid-line: rgba(17, 21, 28, 0.04);
+  --header-bg: rgba(247, 246, 242, 0.9);
+  --shadow-card: 0 1px 2px rgba(17, 21, 28, 0.04), 0 10px 24px -18px rgba(17, 21, 28, 0.14);
+}
