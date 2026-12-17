@@ -1,43 +1,43 @@
 # Deployment Guide (Cloudflare Pages — Free Tier)
 
-> **Status:** Deployment has **not** been executed. No cloud resources or credentials were created.
+> **Deployed Live URL:** `https://gokul-portfolio.pages.dev` (via **Path A — Git-connected Cloudflare Pages**)
 
-## 1. Cloudflare Pages Build Settings
+## 1. Path Used: Git-Connected Cloudflare Pages (Path A)
 
-Connect the Git repository in the Cloudflare Pages dashboard and configure:
+The project is connected directly to `https://github.com/gokulkrishnan99/gokul-portfolio` in Cloudflare Pages (`dash.cloudflare.com → Workers & Pages → Pages`), so every push to `main` automatically builds and deploys.
 
-- **Framework preset**: None (Custom)
+### Configured Build Settings
+
+- **Project name**: `gokul-portfolio`
 - **Production branch**: `main`
+- **Framework preset**: `None`
 - **Build command**: `npm run build`
 - **Build output directory**: `dist`
-- **Node.js version**: `24` (matches `.nvmrc`; set `NODE_VERSION=24` in Pages environment variables if needed)
 
-## 2. Environment Variables
+### Production Environment Variables Set
 
-Set these in **Settings → Environment variables → Production**:
+| Variable        | Value                               | Purpose                                                                                                                 |
+| --------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `NODE_VERSION`  | `24`                                | Matches `.nvmrc`                                                                                                        |
+| `VITE_SITE_URL` | `https://gokul-portfolio.pages.dev` | Emits `<link rel="canonical">`, absolute `og:url` / `og:image`, `dist/sitemap.xml`, and `Sitemap:` in `dist/robots.txt` |
 
-| Variable           | Required         | Value                     | Purpose                                                                                                                     |
-| ------------------ | ---------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_SITE_URL`    | Yes (Production) | `https://your-domain.com` | Generates `<link rel="canonical">`, absolute `og:url` / `og:image`, `dist/sitemap.xml`, and `Sitemap:` in `dist/robots.txt` |
-| `REQUIRE_SITE_URL` | Recommended      | `true`                    | Fails the production build if `VITE_SITE_URL` is missing instead of emitting incomplete SEO tags                            |
+_(Optional: you can also set `REQUIRE_SITE_URL=true` in Production variables to fail builds if `VITE_SITE_URL` is ever cleared.)_
 
-## 3. Custom Domain & Routing Behavior
+## 2. How to Redeploy
 
-1. Attach your custom domain in **Custom domains** inside the Cloudflare Pages project.
-2. Cloudflare Pages automatically serves:
-   - Clean static HTML routes (`/about` → `dist/about/index.html`, `/projects/healtriage-qa` → `dist/projects/healtriage-qa/index.html`, etc.) with HTTP `200`.
-   - `dist/404.html` with HTTP **`404`** for unknown URLs (because there is intentionally no `/* /index.html 200` SPA fallback).
-   - Security headers and Content Security Policy from `dist/_headers`.
+- **Automatic**: Push any commit to `main` on GitHub; Cloudflare Pages triggers a fresh build and deployment automatically.
+- **Manual**: In Cloudflare Dashboard → **Workers & Pages** → **`gokul-portfolio` (Pages)** → **Deployments** → open the `...` menu on the latest deployment → **Retry deployment**.
 
-## 4. Post-Deploy Verification Checklist
+## 3. Clean URLs, Real 404 & Security Headers
 
-1. **Real 404 status**:
-   - Request `https://your-domain.com/this-route-does-not-exist` and confirm HTTP status `404` (not `200`).
-2. **Social preview / Open Graph**:
-   - Inspect `https://your-domain.com/` and `https://your-domain.com/projects/healtriage-qa` in LinkedIn Post Inspector or via `curl -s` to verify `<title>`, `og:title`, `og:description`, `og:image` (`/images/og-image.png`), and `canonical`.
-3. **Sitemap & Robots**:
-   - Open `https://your-domain.com/sitemap.xml` and `https://your-domain.com/robots.txt` and verify all static routes are listed with your production origin.
-4. **Security headers**:
-   - Confirm `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Strict-Transport-Security` appear in response headers and no console CSP errors occur.
-5. **Optional Privacy-Friendly Analytics (Off by Default)**:
-   - Cloudflare Web Analytics (cookieless) can be enabled only with explicit owner approval.
+- `scripts/prerender.mjs` outputs flat static files (`dist/about.html`, `dist/projects.html`, `dist/projects/agentic-qa-pipeline.html`, `dist/projects/healtriage-qa.html`, `dist/contact.html`) so Cloudflare Pages returns HTTP `200` directly without `308` directory redirects.
+- Unknown routes fall through to `dist/404.html` with HTTP `404` (no `/* /index.html 200` SPA fallback).
+- Security headers and the SHA-256 hashed Content Security Policy are served from `dist/_headers`.
+
+## 4. Custom Domain (Optional Future Upgrade)
+
+1. Open **`gokul-portfolio` (Pages)** → **Custom domains** → **Set up a domain** and follow the DNS steps.
+2. Update `VITE_SITE_URL` in **Settings → Environment variables → Production** to `https://yourdomain.com`.
+3. Trigger a redeploy so canonical URLs, Open Graph tags, and `sitemap.xml` update to the new domain, then re-run `LIVE_URL=https://yourdomain.com npm run verify:live`.
+
+_(Cleanup note: an unused `gokul-portfolio` Worker entry created before connecting Pages can be safely deleted under **Workers & Pages → gokul-portfolio (Workers) → Settings → Danger zone → Delete**.)_

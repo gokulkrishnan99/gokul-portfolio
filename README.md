@@ -27,9 +27,18 @@ npm run check:links  # Internal link & asset check against dist/
 npm run lhci         # Lighthouse CI audit across all 6 routes
 ```
 
+## Live Deployment Verification
+
+Run full Section 4 checks (HTTP status, strict CSP & SHA-256 inline script verification, zero third-party requests, dark/light × desktop/mobile exercise, axe-core WCAG 2.2 AA, sitemap/robots/OG checks, and outbound link probing) against the live site:
+
+```bash
+LIVE_URL=https://gokul-portfolio.pages.dev npm run verify:live
+```
+
 ## Documentation
 
 - [docs/DECISIONS.md](docs/DECISIONS.md) — Design system, SSG rationale, CSP, and architecture decisions
-- [docs/TEST_REPORT.md](docs/TEST_REPORT.md) — Executed verification results, bundle sizes, and Lighthouse scores
+- [docs/TEST_REPORT.md](docs/TEST_REPORT.md) — Local verification results, bundle sizes, and Lighthouse scores
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Cloudflare Pages free-tier deployment guide
+- [docs/DEPLOYMENT_VERIFICATION.md](docs/DEPLOYMENT_VERIFICATION.md) — Live production verification & CSP audit report
 - [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) — Updating typed content, supplying the public resume PDF, and toggles
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Cloudflare Pages free-tier deployment checklist
