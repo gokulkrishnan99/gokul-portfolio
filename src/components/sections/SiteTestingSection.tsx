@@ -1,4 +1,4 @@
-import { CheckCircle2, FileCode } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, FileCode } from 'lucide-react';
 import { siteConfig } from '../../data/config';
 import { siteTestingChecks } from '../../data/testing';
 import { Reveal } from '../animations/Reveal';
@@ -6,6 +6,10 @@ import { EvidenceLegend } from '../ui/EvidenceLegend';
 import { SectionHeader } from '../ui/SectionHeader';
 
 export function SiteTestingSection() {
+  const workflowHref = `${siteConfig.repoUrl}/blob/main/${siteConfig.repoFiles.workflowPath}`;
+  const testReportHref = `${siteConfig.repoUrl}/blob/main/${siteConfig.repoFiles.testReportPath}`;
+  const actionsHref = `${siteConfig.repoUrl}/actions/workflows/ci.yml`;
+
   return (
     <section
       id="site-testing"
@@ -19,6 +23,23 @@ export function SiteTestingSection() {
             title="How this site is tested"
             headingId="site-testing-heading"
             description="Every claim about quality applies to this portfolio itself. Listed below are the exact checks configured and run in this repository."
+            action={
+              <a
+                href={actionsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 font-mono-label text-xs uppercase no-underline transition-colors hover:opacity-90"
+                style={{
+                  color: 'var(--pass-fg)',
+                  backgroundColor: 'var(--pass-bg)',
+                  borderColor: 'var(--pass-border)',
+                }}
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>CI: Portfolio Quality Gate passing</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            }
           />
 
           <Reveal>
@@ -54,12 +75,24 @@ export function SiteTestingSection() {
                 <FileCode className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 Repository verification artifacts:
               </span>
-              <code className="rounded bg-[var(--bg-elevated)] px-2 py-0.5 font-mono-label text-[11px] text-[var(--text-primary)]">
-                {siteConfig.repoFiles.workflowPath}
-              </code>
-              <code className="rounded bg-[var(--bg-elevated)] px-2 py-0.5 font-mono-label text-[11px] text-[var(--text-primary)]">
-                {siteConfig.repoFiles.testReportPath}
-              </code>
+              <a
+                href={workflowHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded bg-[var(--bg-elevated)] px-2.5 py-1 font-mono-label text-[11px] text-[var(--accent)] hover:underline no-underline"
+              >
+                <span>{siteConfig.repoFiles.workflowPath}</span>
+                <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href={testReportHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded bg-[var(--bg-elevated)] px-2.5 py-1 font-mono-label text-[11px] text-[var(--accent)] hover:underline no-underline"
+              >
+                <span>{siteConfig.repoFiles.testReportPath}</span>
+                <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
             </div>
           </Reveal>
         </div>

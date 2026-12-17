@@ -14,6 +14,7 @@ export interface SiteConfig {
   buildDate: string;
   experienceLabel: string;
   siteUrl: string | null;
+  repoUrl: string;
   repoFiles: {
     workflowPath: string;
     testReportPath: string;
@@ -50,6 +51,7 @@ export const siteConfig: SiteConfig = {
   buildDate,
   experienceLabel: formatExperienceLabel(buildDate),
   siteUrl: normalizeSiteUrl(import.meta.env.VITE_SITE_URL),
+  repoUrl: 'https://github.com/gokulkrishnan99/gokul-portfolio',
   repoFiles: {
     workflowPath: '.github/workflows/ci.yml',
     testReportPath: 'docs/TEST_REPORT.md',

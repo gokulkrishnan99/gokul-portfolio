@@ -1,5 +1,7 @@
 # K Gokulakrishnan — Portfolio
 
+[![Portfolio Quality Gate](https://github.com/gokulkrishnan99/gokul-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/gokulkrishnan99/gokul-portfolio/actions/workflows/ci.yml)
+
 Personal portfolio for **K Gokulakrishnan** (_SDET & AI-Augmented Test Automation Engineer_), built with React, TypeScript (strict), Tailwind CSS v4, Motion (`LazyMotion` + `domAnimation`), and Vite SSR static prerendering for Cloudflare Pages.
 
 ## Key Engineering Highlights
