@@ -20,6 +20,8 @@ export function MobileMenu({ isOpen, onClose, triggerRef, isItemActive }: Mobile
   useEffect(() => {
     if (isOpen) {
       wasOpenRef.current = true;
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
       closeBtnRef.current?.focus();
 
       const handleKeyDown = (event: KeyboardEvent) => {
@@ -49,7 +51,10 @@ export function MobileMenu({ isOpen, onClose, triggerRef, isItemActive }: Mobile
       };
 
       document.addEventListener('keydown', handleKeyDown);
-      return () => document.removeEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = prevOverflow;
+        document.removeEventListener('keydown', handleKeyDown);
+      };
     } else if (wasOpenRef.current) {
       wasOpenRef.current = false;
       triggerRef.current?.focus();
@@ -70,13 +75,14 @@ export function MobileMenu({ isOpen, onClose, triggerRef, isItemActive }: Mobile
       id="mobile-navigation-drawer"
     >
       <div
-        className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+        className="fixed inset-0 bg-black/70 backdrop-blur-xs"
         aria-hidden="true"
         onClick={onClose}
       />
       <div
         ref={drawerRef}
-        className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col justify-between border-l border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
+        id="mobile-drawer-panel"
+        className="fixed top-0 right-0 bottom-0 z-10 flex h-dvh w-full max-w-xs flex-col justify-between overflow-y-auto border-l border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
       >
         <div>
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">

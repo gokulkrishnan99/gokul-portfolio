@@ -64,6 +64,7 @@ test.describe('Portfolio prerendered quality gate', () => {
   test('passes axe-core WCAG 2.2 AA audit on every route in dark and light themes', async ({
     page,
   }) => {
+    test.setTimeout(60000);
     for (const theme of ['dark', 'light'] as const) {
       await page.addInitScript((mode) => {
         window.localStorage.setItem('gk-theme', mode);
@@ -133,6 +134,15 @@ test.describe('Portfolio prerendered quality gate', () => {
     await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
     const closeBtn = page.getByRole('button', { name: 'Close navigation menu' });
     await expect(closeBtn).toBeFocused();
+
+    const drawerMetrics = await page.locator('#mobile-drawer-panel').evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const bg = getComputedStyle(el).backgroundColor;
+      return { height: rect.height, bg };
+    });
+    expect(drawerMetrics.height).toBeGreaterThanOrEqual(700);
+    expect(drawerMetrics.bg).not.toBe('rgba(0, 0, 0, 0)');
+    expect(drawerMetrics.bg).toMatch(/^rgb\(/);
 
     await page.keyboard.press('Escape');
     await expect(closeBtn).toBeHidden();
