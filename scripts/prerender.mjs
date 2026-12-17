@@ -35,7 +35,7 @@ function routeToOutputFile(route) {
   if (route === '/') return resolve(DIST_DIR, 'index.html');
   if (route === '/404') return resolve(DIST_DIR, '404.html');
   const clean = route.replace(/^\/+/, '');
-  return resolve(DIST_DIR, clean, 'index.html');
+  return resolve(DIST_DIR, `${clean}.html`);
 }
 
 function findCriticalFontPreloads() {

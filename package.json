@@ -23,6 +23,7 @@
     "test:watch": "vitest",
     "test:e2e": "node scripts/run-e2e.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "verify:live": "node scripts/verify-live.mjs",
     "lhci": "lhci autorun"
   },
   "dependencies": {
